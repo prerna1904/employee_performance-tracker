@@ -8,45 +8,60 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(uuid())
-  fullName     String
-  email        String   @unique
-  password     String
-  role         String
-  departmentId String?
-  createdAt    DateTime @default(now())
+  id            String             @id @default(uuid())
+  fullName      String
+  email         String             @unique
+  password      String
+  role          String             @default("employee")
+  createdAt     DateTime           @default(now())
+  attendance    AttendanceLog[]
+  performance   PerformanceEntry[]
+  goals         Goal[]
+  notifications Notification[]
 }
 
 model AttendanceLog {
-  id       String    @id @default(uuid())
-  userId   String
-  checkIn  DateTime
-  checkOut DateTime?
-  type     String
+  id          String    @id @default(uuid())
+  userId      String
+  userName    String
+  checkIn     DateTime
+  checkOut    DateTime?
+  hoursWorked String?
+  type        String    @default("present")
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id])
 }
 
 model PerformanceEntry {
   id          String   @id @default(uuid())
   userId      String
+  userName    String
   tasks       String
   hoursSpent  Float
   rating      Int
+  priority    String   @default("Medium")
+  category    String   @default("Development")
   managerNote String?
-  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
 }
 
 model Goal {
-  id       String   @id @default(uuid())
-  userId   String
-  title    String
-  kpi      String
-  deadline DateTime
-  progress Int      @default(0)
+  id        String   @id @default(uuid())
+  userId    String
+  userName  String
+  title     String
+  kpi       String
+  deadline  String
+  progress  Int      @default(0)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Department {
-  id   String @id @default(uuid())
-  name String
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
 }
 
 model Notification {
@@ -55,4 +70,5 @@ model Notification {
   message   String
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }

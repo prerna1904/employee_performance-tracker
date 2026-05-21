@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth');
 const attendanceRoutes = require('./routes/attendance');
 const performanceRoutes = require('./routes/performance');
 const goalsRoutes = require('./routes/goals');
+const managerRoutes = require('./routes/manager');
 
 const app = express();
 app.use(cors());
@@ -19,6 +20,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/performance', performanceRoutes);
 app.use('/api/goals', goalsRoutes);
+app.use('/api/manager', managerRoutes);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
